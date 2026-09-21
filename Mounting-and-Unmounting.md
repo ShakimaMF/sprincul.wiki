@@ -23,7 +23,7 @@ Enables:
 
 ### `onReady`
 
-Called once Sprincul's own wiring for bindings and event listeners are complete, and after both init hooks (`beforeInit`/`afterInit`) are **called**. Note: This callback does not **wait for `afterInit` to complete its work** since it can have async work to do.
+Called once Sprincul's own wiring for bindings and event listeners are complete, and after both init hooks (`beforeInit`/`afterInit`) are **called**. Note: This callback does not **wait for either hook to complete its work** if it's async, only for `beforeInit` to be genuinely done (bindings/listeners active) before `afterInit` is called in turn. If `beforeInit` is itself async, `onReady` fires as soon as that model's scan completes, which can be before `afterInit` has been called yet for that instance; `afterInit` still won't run until `beforeInit` has resolved.
 
 ```js
 // init(): onReady receives every model from that scan
