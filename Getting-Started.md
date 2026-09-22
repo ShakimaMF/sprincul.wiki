@@ -19,30 +19,18 @@ Sprincul assumes the surrounding HTML is relatively stable once it has been read
 
 ## Installation
 
-### In the browser via CDN
+Sprincul is distributed straight from GitHub, pinned to a release tag, via [esm.sh](https://esm.sh):
 
 ```js
 // main.js
-import { Sprincul } from "https://esm.sh/sprincul";
+import { Sprincul } from "https://esm.sh/gh/ShakimaMF/sprincul@v0.3.0/src/index.ts";
 import Counter from "./Counter.js";
 
 Sprincul.register("Counter", Counter);
 Sprincul.init();
 ```
 
-### Using a package manager
-
-```bash
-npm install sprincul
-# or
-pnpm add sprincul
-# or
-bun add sprincul
-```
-
-```js
-import { Sprincul } from "sprincul";
-```
+Swap `@v0.3.0` for whichever [release tag](https://github.com/ShakimaMF/sprincul/tags) you want; esm.sh transpiles and serves it as ready-to-run JavaScript, no build step required.
 
 ## Quick Start
 
