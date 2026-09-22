@@ -93,4 +93,6 @@ Sprincul.destroyAll();
 
 If an element was already processed by `init()` or `mount()`, call `unmount()` first before mounting or initializing it again.
 
+Render fresh markup when you remount. Binding consumes an element's `on*` attributes (see [Events](Events)), so markup left over from a previous mount has no handlers for Sprincul to read: `data-bind-*` bindings are restored, event listeners are not.
+
 See also: [Lifecycle & Hydration](Lifecycle-and-Hydration), [Wiring Dynamic Content](Wiring-Dynamic-Content).
