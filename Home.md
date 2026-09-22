@@ -1,5 +1,5 @@
 <p align="center">
-  <img alt="sprincul" src="https://sinfully-coded.b-cdn.net/sprincul/sprincul.png" />
+  <img alt="sprincul" src="https://github.com/user-attachments/assets/6f5aa8ea-5ba8-4878-8114-65d1bc94c1bf" />
   <br />
   <b>Sprincul:</b> Lightweight, browser-side reactivity for HTML.
   <br />
