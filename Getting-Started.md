@@ -9,11 +9,11 @@ Each piece of interactive HTML on your page is a **model**: a container element 
 - **Bindings** (`data-bind-<prop>="<callback>"`) tell Sprincul which method to call, on which element, whenever a given piece of state changes.
 - **Event attributes** (`onclick`, `oninput`, etc.): regular event listeners that run methods on the model.
 
-<img alt="Sprincul Overview Diagram" src="https://sinfully-coded.b-cdn.net/sprincul/how-it-works-main.png" />
+<img alt="Sprincul Overview Diagram" src="https://github.com/user-attachments/assets/57b448c7-c3ba-4f09-bdca-83b5c64c519e" />
 
 Sprincul reads this markup once, connects it to your class, wiring up data bindings and event listeners. State changes flow through your methods to update the DOM, and DOM events flow through your methods to update the state. The HTML you write is the HTML that ends up on the page, just wired up to run your code.
 
-<img alt="Sprincul reactive loop diagram" src="https://sinfully-coded.b-cdn.net/sprincul/how-it-works-loop.png" />
+<img alt="Sprincul reactive loop diagram" src="https://github.com/user-attachments/assets/12a21db9-8070-47b7-afea-4722454bb1b7" />
 
 Sprincul assumes the surrounding HTML is relatively stable once it has been read and leaves it to you to say when new content should be wired up or torn down. It deliberately **does not watch the DOM for mutations or automatically initialize content added later**. Automatic scanning on every change would hide work behind the scenes and make it harder to predict when things initialize or run, especially in apps that already manage the DOM themselves. Keeping it explicit keeps the framework's behavior transparent, without hidden magic.
 
