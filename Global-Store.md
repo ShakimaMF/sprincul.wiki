@@ -20,7 +20,7 @@ Sprincul.store.clear();
 | --------------------------- | ---------------------------------- | --------------------------------------------------------------------- |
 | `store.get(key)`           | the latest value or `undefined` | Reads without subscribing                                         |
 | `store.set(key, value)`    | n/a                              | Creates the entry if needed and notifies subscribers              |
-| `store.subscribe(key, cb)` | an unsubscribe function         | Fires `cb` **after** the value changes (not on the current value) |
+| `store.subscribe(key, cb, { signal }?)` | an unsubscribe function | Fires `cb` **after** the value changes (not on the current value). With `signal` (e.g. a model's `$signal`), unsubscribes when it aborts |
 | `store.clear()`            | n/a                              | Removes every key and notifies subscribers                        |
 
 > Need the current value immediately? Call `Sprincul.store.get(key)` before subscribing, or seed a default with `Sprincul.store.set(key, value)`.

@@ -21,4 +21,6 @@ export default class Foo extends SprinculModel {
 }
 ```
 
+For events between models (`$emit`/`$listen`) and listeners on `document` or `window` that clean up after themselves, see [Model Events](Model-Events).
+
 See also: [Data Bindings](Data-Bindings).
