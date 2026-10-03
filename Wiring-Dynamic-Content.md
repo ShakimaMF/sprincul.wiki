@@ -38,7 +38,6 @@ class Cart extends SprinculModel {
 - `wire()` is **bind-only**: it skips nested `[data-model]` roots (and anything inside them) in the content you pass it. If the new fragment contains its own model root, `mount()` that separately.
 - Call it from `beforeInit()` or later, not from the constructor: the model's core isn't available yet during construction. See [Core availability](Lifecycle-and-Hydration#core-availability). In practice you'll typically call `wire()` from a method the model calls itself, right after adding the new content.
 - Calling `wire()` again on an element that's already bound is a no-op for that element: its `data-bind-*`/`on*` attributes are left as-is rather than re-bound.
-- `wire()` also registers any `data-ref` elements in the content. See [Refs](Refs).
 
 ## Releasing content with `unwire()`
 
@@ -73,7 +72,7 @@ class Cart extends SprinculModel {
 }
 ```
 
-- `unwire()` releases what `wire()` registered within `element` and its descendants, including refs. Bindings from the model's own server-rendered markup are left alone, so a callback can safely unwire the container it was handed.
+- `unwire()` releases what `wire()` registered within `element` and its descendants. Bindings from the model's own server-rendered markup are left alone, so a callback can safely unwire the container it was handed.
 - Like `wire()`, it's scoped to this model: content belonging to a nested `[data-model]` root is left untouched.
 - `beforeDestroy()` still covers cleanup for the whole model instance; `unwire()` is for releasing a subtree without destroying the model itself.
 - Unwire before detaching: a node removed from the DOM first is no longer part of the subtree, so it keeps its binding.
