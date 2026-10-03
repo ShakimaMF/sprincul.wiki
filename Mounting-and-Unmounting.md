@@ -46,7 +46,10 @@ Sprincul.mount(el, Counter, {
 
 ## Initializing the page
 
-`Sprincul.init(options?)` scans the DOM **once** for every `data-model` element within its scope (the whole page by default), wires up bindings, computed props, and event handlers, then runs each model's lifecycle hooks. Content added after calling `init()` needs its own `mount()`/`wire()` call.
+`Sprincul.init(options?)` mounts every registered `data-model` element within its scope (the whole page by default, or `root` and everything inside it), wiring up bindings, computed props, and event handlers, then running each model's lifecycle hooks.
+
+- **Safe to call again.** Elements already mounted are skipped, so `init({ root })` mounts whatever is new under `root`: call it after inserting server-rendered markup instead of mounting each model by hand.
+- **Children first.** Nested models mount before the models containing them, so a parent's `afterInit()` can reach its children (see [Reaching a nested model](Refs#reaching-a-nested-model)). Siblings mount in document order.
 
 ```js
 import { Sprincul } from "sprincul";
@@ -60,6 +63,10 @@ Sprincul.init({
 	root: document.querySelector("#app"),
 	onReady: (models) => console.log(`${models.length} models ready`),
 });
+
+// After inserting a fetched fragment, mount what it contains
+panel.innerHTML = await response.text();
+Sprincul.init({ root: panel });
 ```
 
 ## Mounting a model
@@ -81,11 +88,16 @@ Sprincul.mount(el, Counter, { onReady: ({ name, element }) => console.log(`${nam
 
 ## Unmounting a model
 
-Use `unmount()` to remove a model and release its bindings/listeners without removing its element from the DOM. Use `destroyAll()` to tear down every live instance at once, without needing to know their model names. Call `unmount()` yourself before (or as) you remove an element, and implement [`beforeDestroy()`](Lifecycle-and-Hydration) on the model for any cleanup of its own (timers, store subscriptions, etc.).
+Use `unmount()` to remove a model and release its bindings/listeners without removing its element from the DOM. Use `unmountAll(root)` to tear down every model on `root` or inside it, such as before replacing a fetched fragment, and `destroyAll()` to tear down every live instance on the page. Both go parents first, so a parent's `beforeDestroy()` can still reach its children. Call `unmount()` yourself before (or as) you remove an element, and implement [`beforeDestroy()`](Lifecycle-and-Hydration) on the model for any cleanup of its own (timers, store subscriptions, etc.).
 
 ```js
 // Remove one model instance and clean up its bindings/listeners
 Sprincul.unmount(el);
+
+// Remove every model in a subtree, then replace it
+Sprincul.unmountAll(panel);
+panel.innerHTML = nextHtml;
+Sprincul.init({ root: panel });
 
 // Remove every live model instance on the page, regardless of name
 Sprincul.destroyAll();
