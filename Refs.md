@@ -31,3 +31,27 @@ class Signup extends SprinculModel {
 - A ref takes a single name. A name with whitespace never matches, and dev mode warns about it.
 - Names are attribute values, so they keep their case: `data-ref="groupTitle"` pairs with `this.$ref("groupTitle")`.
 - Refs are scoped to the model: elements inside a nested `[data-model]` belong to that model. A `data-ref` on a nested model's root belongs to the parent, so the parent can reach its child's element. Inside the child, `this.$ref()` doesn't see its own root's ref; dev mode warns if you try.
+
+## Reaching a nested model
+
+A ref on a nested model's root lets the parent reach that model's instance, to call its methods or read its state.
+
+```html
+<div data-model="ZoneEditor">
+	<div data-model="ZoneStack" data-ref="stack">…</div>
+</div>
+```
+
+```ts
+class ZoneEditor extends SprinculModel {
+	save() {
+		const stack = this.$child<ZoneStack>("stack");
+		if (!stack?.isDirty) return;
+		/* ... */
+	}
+}
+```
+
+- `this.$child(name)` returns the model mounted on the first matching ref, or `null`.
+- `this.$children(name)` returns the models mounted on every matching ref, in document order. Refs with no model mounted are skipped.
+- `Sprincul.instanceFor(element)` does the same from any element, including code outside a model. It returns `null` once that model is unmounted.
