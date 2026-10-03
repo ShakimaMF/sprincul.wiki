@@ -16,6 +16,7 @@ New here? Start with [Getting Started](Getting-Started) for how it works, instal
 - [Getting Started](Getting-Started) - how it works, installation, and a quick start walkthrough
 - [Data Bindings](Data-Bindings) - connect `this.state` to the DOM with `data-bind-<prop>`
 - [Events](Events) - wire up `onclick`, `oninput`, and other native event attributes
+- [Refs](Refs) - read elements with `data-ref`, `$ref()`, and `$refs()`
 - [Computed Properties](Computed-Properties) - derived state with `addComputedProp`
 - [Mounting & Unmounting](Mounting-and-Unmounting) - `init()`, `mount()`, `unmount()`, `destroyAll()`, and their options
 - [Wiring Dynamic Content](Wiring-Dynamic-Content) - `this.wire()` for content added inside a live model
