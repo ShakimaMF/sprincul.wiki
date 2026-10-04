@@ -90,29 +90,31 @@ Sprincul.mount(el, Counter, { onReady: ({ name, element }) => console.log(`${nam
 
 Unmounting releases a model's bindings and listeners and leaves its element in the DOM. It's explicit: call one of these when you remove a model's element, before or after removing it.
 
-| Method               | Tears down                                                                      |
-| -------------------- | ------------------------------------------------------------------------------- |
-| `unmount(el)`        | The model on `el`                                                               |
-| `unmountAll(root)`   | Every model on `root` or inside it, such as before replacing a fetched fragment |
-| `destroy(name, el?)` | Every instance of the model `name`, or only the one on `el`                     |
-| `destroyAll()`       | Every live model on the page                                                    |
+| Method          | Tears down                                                                                               |
+| --------------- | -------------------------------------------------------------------------------------------------------- |
+| `unmount(el)`   | The model on `el` and every model inside it. `el` doesn't need a model of its own: the reverse of `init({ root })` |
+| `destroy(name)` | Every instance of the model `name`                                                                       |
+| `destroyAll()`  | Every live model, including ones whose elements have already left the page                              |
 
 Teardown goes parents first. A parent's `beforeDestroy()` settles (including any `await`) before its children are torn down, so it can still reach them. Implement [`beforeDestroy()`](Lifecycle-and-Hydration) for any cleanup of the model's own, such as timers or store subscriptions.
 
 Each method returns a promise that resolves once every `beforeDestroy()` has settled. Await it when any model in the subtree has an async `beforeDestroy()`; otherwise its nested models are torn down after you've replaced the markup, and remounting the same elements is skipped.
 
 ```js
-// Remove one model instance and clean up its bindings/listeners
+// Remove a model (and any models inside it)
 Sprincul.unmount(el);
 
-// Remove every model in a subtree, then replace it
-await Sprincul.unmountAll(panel);
+// Remove every model in a fetched fragment, then replace it
+await Sprincul.unmount(panel);
 panel.innerHTML = nextHtml;
 Sprincul.init({ root: panel });
 
 // Remount the same elements
-await Sprincul.unmountAll(panel);
+await Sprincul.unmount(panel);
 Sprincul.init({ root: panel });
+
+// Remove every instance of one model
+Sprincul.destroy("Counter");
 
 // Remove every live model instance on the page, regardless of name
 Sprincul.destroyAll();
@@ -124,7 +126,7 @@ Unmounting works on elements that are no longer on the page, so you can take an 
 
 ```js
 panel.remove();
-requestAnimationFrame(() => setTimeout(() => Sprincul.unmountAll(panel)));
+requestAnimationFrame(() => setTimeout(() => Sprincul.unmount(panel)));
 ```
 
 Unmount first instead when a `beforeDestroy()` needs its element on the page, such as to measure it or run an exit animation.
