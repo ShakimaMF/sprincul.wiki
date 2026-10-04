@@ -25,7 +25,7 @@ Sprincul is distributed from GitHub, pinned to a release tag. No npm package.
 
 ```js
 // main.js
-import { Sprincul } from "https://esm.sh/gh/ShakimaMF/sprincul@v0.3.0";
+import { Sprincul } from "https://esm.sh/gh/ShakimaMF/sprincul@v0.4.0";
 import Counter from "./Counter.js";
 
 Sprincul.register("Counter", Counter);
@@ -35,18 +35,18 @@ Sprincul.init();
 ### Using a package manager
 
 ```bash
-npm install github:ShakimaMF/sprincul#v0.3.0
+npm install github:ShakimaMF/sprincul#v0.4.0
 # or
-pnpm add github:ShakimaMF/sprincul#v0.3.0
+pnpm add github:ShakimaMF/sprincul#v0.4.0
 # or
-bun add github:ShakimaMF/sprincul#v0.3.0
+bun add github:ShakimaMF/sprincul#v0.4.0
 ```
 
 ```js
 import { Sprincul } from "sprincul";
 ```
 
-Swap `v0.3.0` for whichever [release tag](https://github.com/ShakimaMF/sprincul/tags) you want.
+Swap `v0.4.0` for whichever [release tag](https://github.com/ShakimaMF/sprincul/tags) you want.
 
 ## Quick Start
 
@@ -107,6 +107,31 @@ import ShoppingCart from "./ShoppingCart.js";
 Sprincul.registerAll({ Counter, UserProfile, ShoppingCart });
 Sprincul.init();
 ```
+
+Each key is the name used in `data-model`. Values that aren't model classes are skipped with a warning.
+
+### Registering from an index file
+
+`registerAll` also takes a module namespace, so an app can keep its models in one folder, export them all from an index, and register them in one line:
+
+```js
+// models/index.js
+import Counter from "./Counter.js";
+import UserProfile from "./UserProfile.js";
+import ShoppingCart from "./ShoppingCart.js";
+
+export { Counter, UserProfile, ShoppingCart };
+```
+
+```js
+// register.js
+import { Sprincul } from "sprincul";
+import * as models from "./models/index.js";
+
+Sprincul.registerAll(models);
+```
+
+Registration doesn't touch the DOM, so it can run from a script in `<head>`. Call `Sprincul.init()` from a script that runs once the markup is parsed, such as one at the end of `<body>`. Both scripts must import the same `sprincul` module, so they share one registry.
 
 During initialization, Sprincul scans the DOM, wires bindings and event listeners, and then runs lifecycle hooks.
 
