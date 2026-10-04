@@ -25,5 +25,6 @@ New here? Start with [Getting Started](Getting-Started) for how it works, instal
 - [Lifecycle & Hydration](Lifecycle-and-Hydration) - `beforeInit`, `afterInit`, `beforeDestroy`, cloaking, and hydrating from server-rendered defaults
 - [Global Store](Global-Store) - the shared key/value store across models
 - [Reactivity & Batching](Reactivity-and-Batching) - how DOM updates are batched
+- [Performance](Performance) - benchmarks and tips for keeping models fast
 - [TypeScript](TypeScript) - typing `this.state`
 - [Troubleshooting](Troubleshooting) - common questions and gotchas

@@ -10,5 +10,6 @@
 10. [Lifecycle & Hydration](Lifecycle-and-Hydration)
 11. [Global Store](Global-Store)
 12. [Reactivity & Batching](Reactivity-and-Batching)
-13. [TypeScript](TypeScript)
-14. [Troubleshooting](Troubleshooting)
+13. [Performance](Performance)
+14. [TypeScript](TypeScript)
+15. [Troubleshooting](Troubleshooting)
