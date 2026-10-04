@@ -41,7 +41,7 @@ this.$listen(document, "keydown", (e) => {
 });
 ```
 
-The handler is called with the model as `this`. `$listen` returns a function that removes the listener early.
+The handler is called with the model as `this`. `$listen` returns a function that removes the listener early, and a `signal` in its options removes it when that signal aborts too.
 
 ## `$signal`
 

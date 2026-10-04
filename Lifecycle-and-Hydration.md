@@ -10,7 +10,7 @@ Lifecycle hooks are methods a model can implement to run its own code at specifi
 
 `this.$el` and `this.state` are still fully intact inside `beforeDestroy()`, since it runs before Sprincul's own internal cleanup.
 
-Keep an async `beforeDestroy()` bounded. Its nested models wait for it, and so does the promise `unmountAll()`/`destroyAll()` returns, so one that never settles keeps them all alive. Give whatever it awaits a timeout, such as `fetch(url, { signal: AbortSignal.timeout(5000) })`. `this.$signal` won't do it here: it aborts only after `beforeDestroy()` settles.
+Keep an async `beforeDestroy()` bounded. Its nested models wait for it, and so does the promise `unmountAll()`/`destroyAll()` returns, so one that never settles keeps them all alive. Give whatever it awaits a timeout, such as `fetch(url, { signal: AbortSignal.timeout(5000) })`. `this.$signal` won't do it here: it aborts only after `beforeDestroy()` settles. For the same reason, don't await a teardown that includes the model itself (`unmount(this.$el)`, `destroyAll()`) from inside its own `beforeDestroy()`: it waits on that same `beforeDestroy()` and never settles.
 
 ## Core availability
 
