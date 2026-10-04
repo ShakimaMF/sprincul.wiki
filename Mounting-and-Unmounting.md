@@ -7,7 +7,7 @@ Mounting is how Sprincul turns marked-up HTML into a live model: it scans an ele
 `init()` and `mount()` share the same options, except `root`, which only makes sense for `init()`'s scan.
 
 | Option    | Type       | Default         | Available for | What it does                                                            |
-|-----------|------------|-----------------|---------------|-------------------------------------------------------------------------|
+| --------- | ---------- | --------------- | ------------- | ----------------------------------------------------------------------- |
 | `root`    | `Element`  | `document.body` | `init()` only | Scopes the scan to a different parent element instead of the whole page |
 | `devMode` | `boolean`  | `false`         | both          | Console warnings + model instance access on the `onReady` payload       |
 | `onReady` | `function` | none            | both          | Called once the model(s) from that call are wired up                    |
@@ -88,7 +88,18 @@ Sprincul.mount(el, Counter, { onReady: ({ name, element }) => console.log(`${nam
 
 ## Unmounting a model
 
-Use `unmount()` to remove a model and release its bindings/listeners without removing its element from the DOM. Use `unmountAll(root)` to tear down every model on `root` or inside it, such as before replacing a fetched fragment, and `destroyAll()` to tear down every live instance on the page. Both go parents first, and a parent's `beforeDestroy()` settles (including any `await`) before its children are torn down, so it can still reach them. `unmount()`, `unmountAll()`, `destroy()`, and `destroyAll()` return a promise that resolves once every `beforeDestroy()` has settled. Await it when any model in the subtree has an async `beforeDestroy()`: otherwise its nested models are torn down after you've already replaced the markup, and remounting the same elements is skipped. Call `unmount()` yourself before (or as) you remove an element, and implement [`beforeDestroy()`](Lifecycle-and-Hydration) on the model for any cleanup of its own (timers, store subscriptions, etc.).
+Unmounting releases a model's bindings and listeners and leaves its element in the DOM. It's explicit: call one of these when you remove a model's element, before or after removing it.
+
+| Method               | Tears down                                                                      |
+| -------------------- | ------------------------------------------------------------------------------- |
+| `unmount(el)`        | The model on `el`                                                               |
+| `unmountAll(root)`   | Every model on `root` or inside it, such as before replacing a fetched fragment |
+| `destroy(name, el?)` | Every instance of the model `name`, or only the one on `el`                     |
+| `destroyAll()`       | Every live model on the page                                                    |
+
+Teardown goes parents first. A parent's `beforeDestroy()` settles (including any `await`) before its children are torn down, so it can still reach them. Implement [`beforeDestroy()`](Lifecycle-and-Hydration) for any cleanup of the model's own, such as timers or store subscriptions.
+
+Each method returns a promise that resolves once every `beforeDestroy()` has settled. Await it when any model in the subtree has an async `beforeDestroy()`; otherwise its nested models are torn down after you've replaced the markup, and remounting the same elements is skipped.
 
 ```js
 // Remove one model instance and clean up its bindings/listeners
@@ -106,6 +117,19 @@ Sprincul.init({ root: panel });
 // Remove every live model instance on the page, regardless of name
 Sprincul.destroyAll();
 ```
+
+### Removing an element first
+
+Unmounting works on elements that are no longer on the page, so you can take an element off screen first and unmount it afterward. Defer the unmount past the next paint so the removal shows without waiting on Sprincul's cleanup:
+
+```js
+panel.remove();
+requestAnimationFrame(() => setTimeout(() => Sprincul.unmountAll(panel)));
+```
+
+Unmount first instead when a `beforeDestroy()` needs its element on the page, such as to measure it or run an exit animation.
+
+### Mounting again
 
 If an element was already processed by `init()` or `mount()`, call `unmount()` first before mounting or initializing it again.
 
