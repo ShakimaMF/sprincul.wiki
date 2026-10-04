@@ -38,6 +38,32 @@ class Cart extends SprinculModel {
 - `wire()` is **bind-only**: it skips nested `[data-model]` roots (and anything inside them) in the content you pass it. If the new fragment contains its own model root, `mount()` that separately.
 - Call it from `beforeInit()` or later, not from the constructor: the model's core isn't available yet during construction. See [Core availability](Lifecycle-and-Hydration#core-availability). In practice you'll typically call `wire()` from a method the model calls itself, right after adding the new content.
 - Calling `wire()` again on an element that's already bound is a no-op for that element: its `data-bind-*`/`on*` attributes are left as-is rather than re-bound.
+- Content on the page outside this model is left alone, since it belongs to whichever model contains it. Dev mode warns when that happens.
+
+## Wiring before appending
+
+`wire()` also takes content that isn't on the page yet: a `DocumentFragment` or a detached element. Build it, wire it, and append it in one go:
+
+```js
+class Cart extends SprinculModel {
+	renderItems(items) {
+		const rows = document.createDocumentFragment();
+
+		items.forEach((item) => {
+			const li = document.createElement("li");
+			li.setAttribute("data-bind-qty", "showQty");
+			li.setAttribute("onclick", "removeItem");
+			rows.append(li);
+		});
+
+		this.wire(rows);
+		this.$el.querySelector("ul").append(rows);
+	}
+}
+```
+
+- Its `on*` listeners attach right away, and its binding callbacks run in the next frame, so append it before then and they'll render on the page.
+- It's bound to the model that wired it, wherever you append it, so wire it with the model you're adding it to.
 
 ## Releasing content with `unwire()`
 

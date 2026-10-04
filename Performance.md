@@ -31,10 +31,8 @@ Each mounted model takes about 2 KB of memory, and unmounting releases it.
 
 These follow MDN's [tips for writing more efficient code](https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Performance/JavaScript#tips_for_writing_more_efficient_code).
 
-- **Touch as little of the DOM as you can.** A binding callback runs every time its prop changes, so update just its element (`el.textContent = ...`) instead of rebuilding markup around it.
-- **Let batching work.** State writes in the same frame become one render pass (see [Reactivity & Batching](Reactivity-and-Batching)). Reading layout, such as `offsetHeight`, in between writes forces the browser to lay out the page each time.
 - **Keep markup lean.** `init()` and `wire()` scan every element inside a model, so fewer elements mount faster.
-- **Mount only what you need.** For long lists, `wire()` rows into one model as they're added instead of mounting a model per row up front.
+- **Add elements in one go.** Build new rows in a [`DocumentFragment`](https://developer.mozilla.org/en-US/docs/Web/API/DocumentFragment), `wire()` it (or `init({ root })` it for models), and append it once, instead of appending and wiring each row. See [Wiring before appending](Wiring-Dynamic-Content#wiring-before-appending).
 - **Move heavy computation off the main thread.** Run it in a Web Worker and write the result to state.
 - **Clean up what you start.** Use `$listen()` and `$signal` so listeners and requests stop with the model, and unmount models you remove. You can remove an element first and [unmount afterward](Mounting-and-Unmounting#removing-an-element-first).
 

@@ -8,7 +8,7 @@ Mounting is how Sprincul turns marked-up HTML into a live model: it scans an ele
 
 | Option    | Type       | Default         | Available for | What it does                                                            |
 | --------- | ---------- | --------------- | ------------- | ----------------------------------------------------------------------- |
-| `root`    | `Element`  | `document.body` | `init()` only | Scopes the scan to a different parent element instead of the whole page |
+| `root`    | `Element` or `DocumentFragment` | `document.body` | `init()` only | Scopes the scan to a different parent element (or a fragment not appended yet) instead of the whole page |
 | `devMode` | `boolean`  | `false`         | both          | Console warnings + model instance access on the `onReady` payload       |
 | `onReady` | `function` | none            | both          | Called once the model(s) from that call are wired up                    |
 
@@ -48,8 +48,9 @@ Sprincul.mount(el, Counter, {
 
 `Sprincul.init(options?)` mounts every registered `data-model` element within its scope (the whole page by default, or `root` and everything inside it), wiring up bindings, computed props, and event handlers, then running each model's lifecycle hooks.
 
-- **Safe to call again.** Elements already mounted are skipped, so `init({ root })` mounts whatever is new under `root`: call it after inserting server-rendered markup instead of mounting each model by hand.
 - **Children first.** Nested models mount before the models containing them, so a parent's `afterInit()` can reach its children (see [Reaching nested and parent models](Refs#reaching-nested-and-parent-models)). Siblings mount in document order.
+- **Works before appending.** `root` can be a `DocumentFragment` or a detached element. Its models mount right away, so their hooks and binding callbacks run before they're on the page; mount after appending instead when a model needs layout, such as to measure itself.
+- **Safe to call again.** Elements already mounted are skipped, so `init({ root })` mounts whatever is new under `root`: call it after inserting server-rendered markup instead of mounting each model by hand.
 
 ```js
 import { Sprincul } from "sprincul";
