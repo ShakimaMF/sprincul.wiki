@@ -32,9 +32,9 @@ class Signup extends SprinculModel {
 - Names are attribute values, so they keep their case: `data-ref="groupTitle"` pairs with `this.$ref("groupTitle")`.
 - Refs are scoped to the model: elements inside a nested `[data-model]` belong to that model. A `data-ref` on a nested model's root belongs to the parent, so the parent can reach its child's element. Inside the child, `this.$ref()` doesn't see its own root's ref; dev mode warns if you try.
 
-## Reaching a nested model
+## Reaching nested and parent models
 
-A ref on a nested model's root lets the parent reach that model's instance, to call its methods or read its state.
+A ref on a nested model's root lets the parent reach that model's instance, to call its methods or read its state. The nested model can reach back with `$parent()`.
 
 ```html
 <div data-model="ZoneEditor">
@@ -54,4 +54,7 @@ class ZoneEditor extends SprinculModel {
 
 - `this.$child(name)` returns the model mounted on the first matching ref, or `null`.
 - `this.$children(name)` returns the models mounted on every matching ref, in document order. Refs with no model mounted are skipped.
-- `Sprincul.instanceFor(element)` does the same from any element, including code outside a model. It returns `null` once that model is unmounted.
+- `this.$parent()` returns the model containing this one (the nearest `[data-model]` around its root), or `null`. Nested models mount first, so it's `null` during a child's own `beforeInit()`/`afterInit()` on the first `init()`; reach the parent from event handlers and methods called later.
+- Both return `null` once that model is unmounted.
+- A child is returned from its construction on. If its `beforeInit()` is async, it may not have finished initializing when its parent's `afterInit()` runs.
+- Model instances are only reachable from related models. Code outside a model talks to one through its events (see [Model Events](Model-Events)) or the [Global Store](Global-Store).

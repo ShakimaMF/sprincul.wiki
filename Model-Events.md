@@ -54,4 +54,4 @@ Sprincul.store.subscribe("theme", (theme) => this.applyTheme(theme), { signal: t
 
 With `$listen` and `$signal`, most models no longer need a `beforeDestroy()` just to undo listeners, fetches, and subscriptions.
 
-See also: [Refs](Refs#reaching-a-nested-model) for calling a nested model's methods directly, [Global Store](Global-Store) for state shared by models far apart.
+See also: [Refs](Refs#reaching-nested-and-parent-models) for calling a nested or parent model's methods directly, [Global Store](Global-Store) for state shared by models far apart.
