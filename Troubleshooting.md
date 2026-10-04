@@ -5,4 +5,3 @@
 - **When can I seed `Sprincul.store` values?** Any time: before registering models, before `Sprincul.init()`, or after initialization. Remember to clean up store subscriptions if you remove any mounted models.
 - **Why does `Object.freeze(this.state)` or `structuredClone(this.state)` throw?** `state` is a live proxy, and neither works on one. Never freeze it: a failed freeze also breaks later spreads and `Object.keys()` calls. Snapshot with `{ ...this.state }`, which omits computed properties.
 - **Why does `wire()`/`addComputedProp()` throw "called before core was available"?** You called it from the constructor (or a field initializer). The model's core isn't assigned until just before `beforeInit()` runs: move the call to `beforeInit()` or later. See [Core availability](Lifecycle-and-Hydration#core-availability).
-

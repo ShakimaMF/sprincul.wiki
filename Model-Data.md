@@ -16,12 +16,12 @@ class Lookup extends SprinculModel {
 }
 ```
 
-| Fallback | Attribute read as |
-|---|---|
-| array, object, or `null` | JSON |
-| number | `Number()` |
-| boolean | `"true"`, or present without a value, is `true`; `"false"` is `false` |
-| string | as it is |
+| Fallback                 | Attribute read as                                                     |
+| ------------------------ | --------------------------------------------------------------------- |
+| array, object, or `null` | JSON                                                                  |
+| number                   | `Number()`                                                            |
+| boolean                  | `"true"`, or present without a value, is `true`; `"false"` is `false` |
+| string                   | as it is                                                              |
 
 - `name` is the `dataset` name: `maxSize` for `data-max-size`.
 - A missing attribute gives the fallback.

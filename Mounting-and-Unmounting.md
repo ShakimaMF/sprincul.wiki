@@ -6,11 +6,11 @@ Mounting is how Sprincul turns marked-up HTML into a live model: it scans an ele
 
 `init()` and `mount()` share the same options, except `root`, which only makes sense for `init()`'s scan.
 
-| Option    | Type       | Default         | Available for | What it does                                                            |
-| --------- | ---------- | --------------- | ------------- | ----------------------------------------------------------------------- |
+| Option    | Type                            | Default         | Available for | What it does                                                                                             |
+| --------- | ------------------------------- | --------------- | ------------- | -------------------------------------------------------------------------------------------------------- |
 | `root`    | `Element` or `DocumentFragment` | `document.body` | `init()` only | Scopes the scan to a different parent element (or a fragment not appended yet) instead of the whole page |
-| `devMode` | `boolean`  | `false`         | both          | Console warnings + model instance access on the `onReady` payload       |
-| `onReady` | `function` | none            | both          | Called once the model(s) from that call are wired up                    |
+| `devMode` | `boolean`                       | `false`         | both          | Console warnings + model instance access on the `onReady` payload                                        |
+| `onReady` | `function`                      | none            | both          | Called once the model(s) from that call are wired up                                                     |
 
 ### `devMode`
 
@@ -91,11 +91,11 @@ Sprincul.mount(el, Counter, { onReady: ({ name, element }) => console.log(`${nam
 
 Unmounting releases a model's bindings and listeners and leaves its element in the DOM. It's explicit: call one of these when you remove a model's element, before or after removing it.
 
-| Method          | Tears down                                                                                               |
-| --------------- | -------------------------------------------------------------------------------------------------------- |
+| Method          | Tears down                                                                                                         |
+| --------------- | ------------------------------------------------------------------------------------------------------------------ |
 | `unmount(el)`   | The model on `el` and every model inside it. `el` doesn't need a model of its own: the reverse of `init({ root })` |
-| `destroy(name)` | Every instance of the model `name`                                                                       |
-| `destroyAll()`  | Every live model, including ones whose elements have already left the page                              |
+| `destroy(name)` | Every instance of the model `name`                                                                                 |
+| `destroyAll()`  | Every live model, including ones whose elements have already left the page                                         |
 
 A parent's `beforeDestroy()` settles (including any `await`) before its children are torn down, so it can still reach them. Implement [`beforeDestroy()`](Lifecycle-and-Hydration) for any cleanup of the model's own, such as timers or store subscriptions.
 

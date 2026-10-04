@@ -3,7 +3,7 @@
 Lifecycle hooks are methods a model can implement to run its own code at specific points during initialization or teardown. This is useful when you need to seed state before the UI reacts to it, hydrate from an API, or clean something up before a model disappears. A model can implement any of three optional hooks, each called at a different point in its life:
 
 | Hook                   | Fires                                                                                   | Waited on?                                                                     | Typical use                                                                                                                                                                                  |
-|------------------------|-----------------------------------------------------------------------------------------|--------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| ---------------------- | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `beforeInit(defaults)` | Before bindings are attached, during `init()`/`mount()`'s scan of that element          | Yes, bindings wait for it                                                      | Seed state, add computed properties. `defaults` holds each bound element's server-rendered content; see [Hydrating from server-rendered defaults](#hydrating-from-server-rendered-defaults). |
 | `afterInit()`          | After bindings and event listeners are attached, same scan                              | No, `onReady`/cloak removal don't wait for it to resolve                       | Hydrate state from an API, connect to external stores, kick off async work                                                                                                                   |
 | `beforeDestroy()`      | Right before teardown (`unmount()`/`destroy()`/`destroyAll()`), independent of scanning | Yes, Sprincul's own cleanup (bindings, listeners, computed props) waits for it | Clean up anything you started or subscribed to yourself: a `Sprincul.store.subscribe()` call, a timer, a socket                                                                              |
@@ -72,13 +72,13 @@ class Profile extends SprinculModel {
 
 Each entry in `defaults` is captured before any binding callback has run, and has this shape:
 
-| Property               | Maps to                                                                                |
-|-------------------------|-----------------------------------------------------------------------------------------|
-| `text`                  | the element's `textContent`                                                             |
-| `html`                  | the element's `innerHTML`                                                               |
-| `input.value`           | the element's `value`, if it's a form control (`undefined` otherwise)                   |
-| `input.checked`         | whether it's checked, for a checkbox/radio input (`undefined` otherwise)                |
-| `input.selectedValues`  | every selected option's value, for a `<select multiple>` (`undefined` otherwise)        |
+| Property               | Maps to                                                                          |
+| ---------------------- | -------------------------------------------------------------------------------- |
+| `text`                 | the element's `textContent`                                                      |
+| `html`                 | the element's `innerHTML`                                                        |
+| `input.value`          | the element's `value`, if it's a form control (`undefined` otherwise)            |
+| `input.checked`        | whether it's checked, for a checkbox/radio input (`undefined` otherwise)         |
+| `input.selectedValues` | every selected option's value, for a `<select multiple>` (`undefined` otherwise) |
 
 Sprincul doesn't know ahead of time which of these a given binding needs, so it captures all of them and leaves the choice to your model. For a checkbox/radio, use `input.checked` rather than `input.value` to know whether it started checked. For a multi-select, use `input.selectedValues` instead of `input.value`, which only reflects the first selected option:
 

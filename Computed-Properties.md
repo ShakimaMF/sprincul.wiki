@@ -1,6 +1,6 @@
 # Computed Properties
 
-A computed property is a value derived from other state props that recalculates automatically whenever the state it depends on changes. This is useful when a piece of state is really just a calculation over other state values, such as a total or a formatted label, so you don't have to recompute and reassign it by hand on every change. 
+A computed property is a value derived from other state props that recalculates automatically whenever the state it depends on changes. This is useful when a piece of state is really just a calculation over other state values, such as a total or a formatted label, so you don't have to recompute and reassign it by hand on every change.
 
 You can register derived values with `addComputedProp(name, fn, dependencies)`.
 
