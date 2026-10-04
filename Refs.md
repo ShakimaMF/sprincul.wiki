@@ -57,4 +57,4 @@ class ZoneEditor extends SprinculModel {
 - `this.$parent()` returns the model containing this one (the nearest `[data-model]` around its root), or `null`. Nested models mount first, so it's `null` during a child's own `beforeInit()`/`afterInit()` on the first `init()`; reach the parent from event handlers and methods called later.
 - Both return `null` once that model is unmounted.
 - A child is returned from its construction on. If its `beforeInit()` is async, it may not have finished initializing when its parent's `afterInit()` runs.
-- Model instances are only reachable from related models. Code outside a model talks to one through its events (see [Model Events](Model-Events)) or the [Global Store](Global-Store).
+- There's no global lookup for model instances: you hold one only if you created it (`mount()` returns it) or are a related model. Other code talks to a model through its events (see [Model Events](Model-Events)) or the [Global Store](Global-Store).

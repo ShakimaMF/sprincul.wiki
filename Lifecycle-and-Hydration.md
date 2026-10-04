@@ -10,6 +10,8 @@ Lifecycle hooks are methods a model can implement to run its own code at specifi
 
 `this.$el` and `this.state` are still fully intact inside `beforeDestroy()`, since it runs before Sprincul's own internal cleanup.
 
+Keep an async `beforeDestroy()` bounded. Its nested models wait for it, and so does the promise `unmountAll()`/`destroyAll()` returns, so one that never settles keeps them all alive. Give whatever it awaits a timeout, such as `fetch(url, { signal: AbortSignal.timeout(5000) })`. `this.$signal` won't do it here: it aborts only after `beforeDestroy()` settles.
+
 ## Core availability
 
 A model's core isn't available yet during construction: it's assigned right before `beforeInit` fires, so any code that runs earlier (your constructor, or any field initializer) can't use it. In practice this means [`wire()`](Wiring-Dynamic-Content) and [`addComputedProp()`](Computed-Properties) will throw if called from the constructor; call them from `beforeInit()` or later (any lifecycle hook, a `data-bind-*`/`on*` callback, or an async continuation) instead.

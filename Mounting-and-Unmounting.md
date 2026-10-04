@@ -19,7 +19,7 @@ Enables:
 - Development warnings in the console when bindings or handlers are misconfigured
 - Model instance exposure in the `onReady` payload (each entry gets an `instance` property alongside `name`/`element`, for direct debugging access)
 
-> **Note:** Model instances are excluded from `onReady` payloads unless `devMode` is set, to prevent console access to internal state in production. Enable `devMode` only during development.
+> **Note:** There's no global lookup for model instances: you hold one only if you created it or are a model related to it. `mount()` returns the instance to the code that mounted it, and `$child()`, `$children()`, and `$parent()` work only from inside a model (see [Reaching nested and parent models](Refs#reaching-nested-and-parent-models)). `onReady` reaches code that didn't create the models, so its payloads include instances only with `devMode`. Enable `devMode` only during development.
 
 ### `onReady`
 
@@ -88,7 +88,7 @@ Sprincul.mount(el, Counter, { onReady: ({ name, element }) => console.log(`${nam
 
 ## Unmounting a model
 
-Use `unmount()` to remove a model and release its bindings/listeners without removing its element from the DOM. Use `unmountAll(root)` to tear down every model on `root` or inside it, such as before replacing a fetched fragment, and `destroyAll()` to tear down every live instance on the page. Both go parents first, and a parent's `beforeDestroy()` settles (including any `await`) before its children are torn down, so it can still reach them. `unmount()`, `unmountAll()`, `destroy()`, and `destroyAll()` return a promise that resolves once every `beforeDestroy()` has settled. Call `unmount()` yourself before (or as) you remove an element, and implement [`beforeDestroy()`](Lifecycle-and-Hydration) on the model for any cleanup of its own (timers, store subscriptions, etc.).
+Use `unmount()` to remove a model and release its bindings/listeners without removing its element from the DOM. Use `unmountAll(root)` to tear down every model on `root` or inside it, such as before replacing a fetched fragment, and `destroyAll()` to tear down every live instance on the page. Both go parents first, and a parent's `beforeDestroy()` settles (including any `await`) before its children are torn down, so it can still reach them. `unmount()`, `unmountAll()`, `destroy()`, and `destroyAll()` return a promise that resolves once every `beforeDestroy()` has settled. Await it when any model in the subtree has an async `beforeDestroy()`: otherwise its nested models are torn down after you've already replaced the markup, and remounting the same elements is skipped. Call `unmount()` yourself before (or as) you remove an element, and implement [`beforeDestroy()`](Lifecycle-and-Hydration) on the model for any cleanup of its own (timers, store subscriptions, etc.).
 
 ```js
 // Remove one model instance and clean up its bindings/listeners
@@ -99,7 +99,7 @@ await Sprincul.unmountAll(panel);
 panel.innerHTML = nextHtml;
 Sprincul.init({ root: panel });
 
-// Remount the same elements: await first, or a model with an async beforeDestroy() is skipped
+// Remount the same elements
 await Sprincul.unmountAll(panel);
 Sprincul.init({ root: panel });
 
