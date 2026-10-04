@@ -97,7 +97,7 @@ Unmounting releases a model's bindings and listeners and leaves its element in t
 | `destroy(name)` | Every instance of the model `name`                                                                       |
 | `destroyAll()`  | Every live model, including ones whose elements have already left the page                              |
 
-Teardown goes parents first. A parent's `beforeDestroy()` settles (including any `await`) before its children are torn down, so it can still reach them. Implement [`beforeDestroy()`](Lifecycle-and-Hydration) for any cleanup of the model's own, such as timers or store subscriptions.
+A parent's `beforeDestroy()` settles (including any `await`) before its children are torn down, so it can still reach them. Implement [`beforeDestroy()`](Lifecycle-and-Hydration) for any cleanup of the model's own, such as timers or store subscriptions.
 
 Each method returns a promise that resolves once every `beforeDestroy()` has settled. Await it when any model in the subtree has an async `beforeDestroy()`; otherwise its nested models are torn down after you've replaced the markup, and remounting the same elements is skipped.
 
