@@ -13,19 +13,18 @@ bun run bench --cpu 4         # slow the CPU 4x, roughly a mid-range phone
 bun run bench --json out.json # also save the results
 ```
 
-Times are Sprincul's own work: its code and the DOM calls it makes. The `+ layout` column adds the browser's layout of what changed, which depends more on the page than on Sprincul.
+Some results for 0.5.0 on an Apple M1 Max. The benchmark binds events with `data-on-*` and sets `processNativeEvents: false`, the future default (see [Events](Events#native-on-attributes)). Both columns start from markup already on the page: [custom elements](Custom-Elements) mount when their model is registered. Removal takes the models off the page, which for `data-model` means `unmount()` and then removing them:
 
-Some results for 0.4.0 on an Apple M1 Max:
+| Scenario                    | `data-model` (`init()`) | Custom elements (self `mount()`) |
+| --------------------------- | ----------------------- | -------------------------------- |
+| Mount 100 models            | 1.4 ms                  | 1.4 ms                           |
+| Mount 1,000 models          | 9.1 ms                  | 9.9 ms                           |
+| Mount 10 × 100 nested       | 7.6 ms                  | 9.2 ms                           |
+| Update 1 model of 1,000     | 70 µs                   | same                             |
+| Click to render, 1 of 1,000 | 95 µs                   | same                             |
+| Remove 1,000 models         | 2.3 ms                  | 2.7 ms                           |
 
-| Scenario                    | Sprincul | + layout |
-| --------------------------- | -------- | -------- |
-| `init()`, 100 models        | 1.3 ms   | 1.9 ms   |
-| `init()`, 1,000 models      | 8.7 ms   | 13 ms    |
-| Update 1 model of 1,000     | 75 µs    | 1.1 ms   |
-| Click to render, 1 of 1,000 | 105 µs   | 1.3 ms   |
-| `unmount()` 1,000 models    | 1.3 ms   | 1.3 ms   |
-
-Each mounted model takes about 2 KB of memory, and unmounting releases it.
+Once mounted, a model works the same either way. At 1,000 models, custom elements take about 10 to 20% longer to mount and remove, still well under a frame. Each mounted model takes about 2 KB of memory, and unmounting releases it.
 
 ## Keep in mind
 
