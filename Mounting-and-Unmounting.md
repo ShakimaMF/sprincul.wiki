@@ -6,11 +6,26 @@ Mounting is how Sprincul turns marked-up HTML into a live model: it scans an ele
 
 `init()` and `mount()` share the same options, except `root`, which only makes sense for `init()`'s scan.
 
-| Option    | Type                            | Default         | Available for | What it does                                                                                             |
-| --------- | ------------------------------- | --------------- | ------------- | -------------------------------------------------------------------------------------------------------- |
-| `root`    | `Element` or `DocumentFragment` | `document.body` | `init()` only | Scopes the scan to a different parent element (or a fragment not appended yet) instead of the whole page |
-| `devMode` | `boolean`                       | `false`         | both          | Console warnings + model instance access on the `onReady` payload                                        |
-| `onReady` | `function`                      | none            | both          | Called once the model(s) from that call are wired up                                                     |
+| Option                | Type                            | Default         | Available for | What it does                                                                                                                                              |
+| --------------------- | ------------------------------- | --------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `root`                | `Element` or `DocumentFragment` | `document.body` | `init()` only | Scopes the scan to a different parent element (or a fragment not appended yet) instead of the whole page                                                  |
+| `devMode`             | `boolean`                       | `false`         | both          | Console warnings + model instance access on the `onReady` payload                                                                                         |
+| `processNativeEvents` | `boolean`                       | `true`          | both          | Transitional: binds native `on*` attributes to model methods (deprecated); `false` leaves them to the browser (see [Events](Events#native-on-attributes)) |
+| `onReady`             | `function`                      | none            | both          | Called once the model(s) from that call are wired up                                                                                                      |
+
+`devMode` and `processNativeEvents` can also be set for the whole page with `Sprincul.setOption()`, or for one model with `static options`. Call `setOption()` before registering or mounting models. Options passed to `init()` or `mount()` win, then a model's `static options`, then `setOption()`:
+
+```js
+// Every model on the page
+Sprincul.setOption("devMode", true);
+
+// One model
+class Counter extends SprinculModel {
+	static options = { devMode: true };
+}
+```
+
+`setOption()` is the way to set these for [custom elements](Custom-Elements), which mount without `init()` or `mount()`.
 
 ### `devMode`
 
@@ -19,7 +34,7 @@ Enables:
 - Development warnings in the console when bindings or handlers are misconfigured
 - Model instance exposure in the `onReady` payload (each entry gets an `instance` property alongside `name`/`element`, for direct debugging access)
 
-> **Note:** There's no global lookup for model instances: you hold one only if you created it or are a model related to it. `mount()` returns the instance to the code that mounted it, and `$child()`, `$children()`, and `$parent()` work only from inside a model (see [Reaching nested and parent models](Refs#reaching-nested-and-parent-models)). `onReady` reaches code that didn't create the models, so its payloads include instances only with `devMode`. Enable `devMode` only during development.
+> **Note:** There's no global lookup for model instances: you hold one only if you created it or are a model related to it. `mount()` returns the instance to the code that mounted it, and `$child()`, `$children()`, and `$parent()` work only from inside a model (see [Reaching nested and parent models](Refs#reaching-nested-and-parent-models)). `onReady` reaches code that didn't create the models, so its payloads include instances only with `devMode`, as does `element.model` on a [custom element](Custom-Elements#options). Enable `devMode` only during development.
 
 ### `onReady`
 
@@ -89,7 +104,7 @@ Sprincul.mount(el, Counter, { onReady: ({ name, element }) => console.log(`${nam
 
 ## Unmounting a model
 
-Unmounting releases a model's bindings and listeners and leaves its element in the DOM. It's explicit: call one of these when you remove a model's element, before or after removing it.
+Unmounting releases a model's bindings and listeners and leaves its element in the DOM. It's explicit: call one of these when you remove a model's element, before or after removing it. To have this happen on its own, give the model a [custom element](Custom-Elements).
 
 | Method          | Tears down                                                                                                         |
 | --------------- | ------------------------------------------------------------------------------------------------------------------ |
@@ -138,4 +153,4 @@ If an element was already processed by `init()` or `mount()`, call `unmount()` f
 
 Remounting the same markup restores its `data-bind-*` bindings and `data-on-*` listeners. Native `on*` attributes are removed once bound (see [Events](Events#native-on-attributes)), so render fresh markup if it uses them.
 
-See also: [Lifecycle & Hydration](Lifecycle-and-Hydration), [Wiring Dynamic Content](Wiring-Dynamic-Content).
+See also: [Lifecycle & Hydration](Lifecycle-and-Hydration), [Wiring Dynamic Content](Wiring-Dynamic-Content), [Custom Elements](Custom-Elements).

@@ -22,6 +22,7 @@ New here? Start with [Getting Started](Getting-Started) for how it works, instal
 - [Computed Properties](Computed-Properties) - derived state with `addComputedProp`
 - [Mounting & Unmounting](Mounting-and-Unmounting) - `init()`, `mount()`, `unmount()`, `destroyAll()`, and their options
 - [Wiring Dynamic Content](Wiring-Dynamic-Content) - `this.wire()` for content added inside a live model
+- [Custom Elements](Custom-Elements) - the `customElement` option gives a model its own element that mounts and cleans up after itself
 - [Lifecycle & Hydration](Lifecycle-and-Hydration) - `beforeInit`, `afterInit`, `beforeDestroy`, cloaking, and hydrating from server-rendered defaults
 - [Global Store](Global-Store) - the shared key/value store across models
 - [Reactivity & Batching](Reactivity-and-Batching) - how DOM updates are batched
