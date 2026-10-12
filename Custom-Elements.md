@@ -42,7 +42,7 @@ The name must contain a hyphen, as every custom element name does. A name that c
 
 ## Options
 
-The element mounts the model with its other `static options`, falling back to the page-wide defaults from `Sprincul.setOption()` (see [Initialization options](Mounting-and-Unmounting#initialization-options)). With `devMode`, `element.model` returns the mounted instance for debugging; otherwise it's `undefined`.
+The element mounts the model with its other `static options`, falling back to the page-wide defaults from `Sprincul.setOption()` (see [Initialization options](Mounting-and-Unmounting#initialization-options)). Options passed to `init()` don't apply to custom elements, even ones it mounts. With `devMode`, `element.model` returns the mounted instance for debugging; otherwise it's `undefined`.
 
 ```js
 class Counter extends SprinculModel {
