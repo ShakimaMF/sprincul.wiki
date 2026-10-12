@@ -14,7 +14,7 @@ Keep an async `beforeDestroy()` bounded. Its nested models wait for it, and so d
 
 ## Core availability
 
-A model's core isn't available yet during construction: it's assigned right before `beforeInit` fires, so any code that runs earlier (your constructor, or any field initializer) can't use it. In practice this means [`wire()`](Wiring-Dynamic-Content) and [`addComputedProp()`](Computed-Properties) will throw if called from the constructor; call them from `beforeInit()` or later (any lifecycle hook, a `data-bind-*`/`on*` callback, or an async continuation) instead.
+A model's core isn't available yet during construction: it's assigned right before `beforeInit` fires, so any code that runs earlier (your constructor, or any field initializer) can't use it. In practice this means [`wire()`](Wiring-Dynamic-Content) and [`addComputedProp()`](Computed-Properties) will throw if called from the constructor; call them from `beforeInit()` or later (any lifecycle hook, a `data-bind-*`/`data-on-*` callback, or an async continuation) instead.
 
 ## Cloaking
 

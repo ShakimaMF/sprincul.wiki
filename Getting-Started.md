@@ -7,7 +7,7 @@ Sprincul is a lightweight, browser-side JS framework for adding reactivity to HT
 Each piece of interactive HTML on your page is a **model**: a container element marked with `data-model="<Name>"`, paired with a plain JavaScript class of the same name. The class holds state and the methods that react to it; the markup inside the container declares how that state connects to the page, using two kinds of attributes:
 
 - **Bindings** (`data-bind-<prop>="<callback>"`) tell Sprincul which method to call, on which element, whenever a given piece of state changes.
-- **Event attributes** (`onclick`, `oninput`, etc.): regular event listeners that run methods on the model.
+- **Event attributes** (`data-on-click`, `data-on-input`, etc.): regular event listeners that run methods on the model.
 
 <img alt="Sprincul Overview Diagram" src="https://github.com/user-attachments/assets/57b448c7-c3ba-4f09-bdca-83b5c64c519e" />
 
@@ -110,6 +110,8 @@ Sprincul.init();
 
 Each key is the name used in `data-model`. Values that aren't model classes are skipped with a warning.
 
+> **New projects:** Binding native `on*` attributes such as `onclick` is deprecated in favor of `data-on-*` (see [Events](Events#native-on-attributes)). If you only use `data-on-*`, opt in to the future behavior before registering: `Sprincul.setOption("processNativeEvents", false)`.
+
 ### Registering from an index file
 
 `registerAll` also takes a module namespace, so an app can keep its models in one folder, export them all from an index, and register them in one line:
@@ -142,10 +144,10 @@ Wrap each model in a container marked with `data-model="<Name>"`. Put the bindin
 ```html
 <div data-model="Counter">
 	<p>Counter</p>
-	<button onclick="decrement">-</button>
+	<button data-on-click="decrement">-</button>
 	<input type="number" data-bind-count="showCount" readonly />
-	<button onclick="increment">+</button>
-	<button type="reset" onclick="resetCounter">reset</button>
+	<button data-on-click="increment">+</button>
+	<button type="reset" data-on-click="resetCounter">reset</button>
 </div>
 ```
 

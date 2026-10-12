@@ -136,6 +136,6 @@ Unmount first instead when a `beforeDestroy()` needs its element on the page, su
 
 If an element was already processed by `init()` or `mount()`, call `unmount()` first before mounting or initializing it again.
 
-Render fresh markup when you remount. Binding consumes an element's `on*` attributes (see [Events](Events)), so markup left over from a previous mount has no handlers for Sprincul to read: `data-bind-*` bindings are restored, event listeners are not.
+Remounting the same markup restores its `data-bind-*` bindings and `data-on-*` listeners. Native `on*` attributes are removed once bound (see [Events](Events#native-on-attributes)), so render fresh markup if it uses them.
 
 See also: [Lifecycle & Hydration](Lifecycle-and-Hydration), [Wiring Dynamic Content](Wiring-Dynamic-Content).

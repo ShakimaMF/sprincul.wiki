@@ -15,7 +15,7 @@ New here? Start with [Getting Started](Getting-Started) for how it works, instal
 
 - [Getting Started](Getting-Started) - how it works, installation, and a quick start walkthrough
 - [Data Bindings](Data-Bindings) - connect `this.state` to the DOM with `data-bind-<prop>`
-- [Events](Events) - wire up `onclick`, `oninput`, and other native event attributes
+- [Events](Events) - bind events to model methods with `data-on-click`, `data-on-input`, and so on
 - [Model Events](Model-Events) - `$emit`, `$listen`, and `$signal` for talking between models and cleaning up automatically
 - [Refs](Refs) - read elements with `data-ref`, `$ref()`, and `$refs()`
 - [Model Data](Model-Data) - read typed config from the model root's data attributes with `$data()`

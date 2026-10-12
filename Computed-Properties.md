@@ -7,9 +7,9 @@ You can register derived values with `addComputedProp(name, fn, dependencies)`.
 ```html
 <div data-model="Totals">
 	<label for="price">Price</label>
-	<input id="price" name="price" type="number" value="10" oninput="setPrice" />
+	<input id="price" name="price" type="number" value="10" data-on-input="setPrice" />
 	<label for="qty">Quantity</label>
-	<input id="qty" name="qty" type="number" value="2" oninput="setQty" />
+	<input id="qty" name="qty" type="number" value="2" data-on-input="setQty" />
 	<p>Total: <span data-bind-total="showTotal"></span></p>
 </div>
 ```

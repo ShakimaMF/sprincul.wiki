@@ -1,6 +1,6 @@
 # Model Events
 
-Models talk to each other with plain DOM events. A nested model announces something with `$emit`, and a model containing it reacts with `$listen`. Native events are unchanged: keep using `onclick`, `oninput` and the rest (see [Events](Events)).
+Models talk to each other with plain DOM events. A nested model announces something with `$emit`, and a model containing it reacts with `$listen`. Native events are unchanged: keep using `data-on-click`, `data-on-input` and the rest (see [Events](Events)).
 
 ```html
 <div data-model="ZoneEditor">
