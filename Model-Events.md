@@ -30,6 +30,7 @@ Dispatches a bubbling `CustomEvent` from the model's root and returns it.
 - Emit with `{ cancelable: true }` to let a listener veto it, then check `defaultPrevented` on the returned event.
 - Pass `{ composed: true }` for models inside a shadow root.
 - Use names that don't collide with native events (`pick`, not `change`); dev mode warns when one does.
+- Give events lowercase names, with hyphens between words, such as `cart-updated`. That way [`data-on-*`](Events) attributes can listen for them too. Dev mode warns about any uppercase letters.
 
 ## `$listen(type, handler)` / `$listen(target, type, handler, options?)`
 

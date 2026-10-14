@@ -25,14 +25,14 @@ export default class Totals extends SprinculModel {
 		this.addComputedProp("total", () => this.state.price * this.state.qty, ["price", "qty"]);
 	}
 
-	/** @param {InputEvent} e */
-	setPrice(e) {
-		this.state.price = Number(e.target.value || 0);
+	/** @param {HTMLInputElement} el */
+	setPrice(el) {
+		this.state.price = Number(el.value || 0);
 	}
 
-	/** @param {InputEvent} e */
-	setQty(e) {
-		this.state.qty = Number(e.target.value || 0);
+	/** @param {HTMLInputElement} el */
+	setQty(el) {
+		this.state.qty = Number(el.value || 0);
 	}
 
 	/** @param {HTMLElement} el */

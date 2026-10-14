@@ -13,7 +13,7 @@ bun run bench --cpu 4         # slow the CPU 4x, roughly a mid-range phone
 bun run bench --json out.json # also save the results
 ```
 
-Some results for 0.5.0 on an Apple M1 Max. The benchmark binds events with `data-on-*` and sets `processNativeEvents: false`, the future default (see [Events](Events#native-on-attributes)). Both columns start from markup already on the page: [custom elements](Custom-Elements) mount when their model is registered. Removal takes the models off the page, which for `data-model` means `unmount()` and then removing them:
+Some results for 0.5.0 on an Apple M1 Max. The benchmark binds events with `data-on-*`. Both columns start from markup already on the page: [custom elements](Custom-Elements) mount when their model is registered. Removal takes the models off the page, which for `data-model` means `unmount()` and then removing them:
 
 | Scenario                    | `data-model` (`init()`) | Custom elements (self `mount()`) |
 | --------------------------- | ----------------------- | -------------------------------- |

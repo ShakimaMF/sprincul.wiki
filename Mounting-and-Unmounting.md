@@ -6,14 +6,13 @@ Mounting is how Sprincul turns marked-up HTML into a live model: it scans an ele
 
 `init()` and `mount()` share the same options, except `root`, which only makes sense for `init()`'s scan.
 
-| Option                | Type                            | Default         | Available for | What it does                                                                                                                                              |
-| --------------------- | ------------------------------- | --------------- | ------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `root`                | `Element` or `DocumentFragment` | `document.body` | `init()` only | Scopes the scan to a different parent element (or a fragment not appended yet) instead of the whole page                                                  |
-| `devMode`             | `boolean`                       | `false`         | both          | Console warnings + model instance access on the `onReady` payload                                                                                         |
-| `processNativeEvents` | `boolean`                       | `true`          | both          | Transitional: binds native `on*` attributes to model methods (deprecated); `false` leaves them to the browser (see [Events](Events#native-on-attributes)) |
-| `onReady`             | `function`                      | none            | both          | Called once the model(s) from that call are wired up                                                                                                      |
+| Option    | Type                            | Default         | Available for | What it does                                                                                             |
+| --------- | ------------------------------- | --------------- | ------------- | -------------------------------------------------------------------------------------------------------- |
+| `root`    | `Element` or `DocumentFragment` | `document.body` | `init()` only | Scopes the scan to a different parent element (or a fragment not appended yet) instead of the whole page |
+| `devMode` | `boolean`                       | `false`         | both          | Console warnings + model instance access on the `onReady` payload                                        |
+| `onReady` | `function`                      | none            | both          | Called once the model(s) from that call are wired up                                                     |
 
-`devMode` and `processNativeEvents` can also be set for the whole page with `Sprincul.setOption()`, or for one model with `static options`. Call `setOption()` before registering or mounting models. Options passed to `init()` or `mount()` win, then a model's `static options`, then `setOption()`:
+`devMode` can also be set for the whole page with `Sprincul.setOption()`, or for one model with `static options`. Call `setOption()` before registering or mounting models. Options passed to `init()` or `mount()` win, then a model's `static options`, then `setOption()`:
 
 ```js
 // Every model on the page
@@ -151,6 +150,6 @@ Unmount first instead when a `beforeDestroy()` needs its element on the page, su
 
 If an element was already processed by `init()` or `mount()`, call `unmount()` first before mounting or initializing it again.
 
-Remounting the same markup restores its `data-bind-*` bindings and `data-on-*` listeners. Native `on*` attributes are removed once bound (see [Events](Events#native-on-attributes)), so render fresh markup if it uses them.
+Remounting the same markup restores its `data-bind-*` bindings and `data-on-*` handlers.
 
 See also: [Lifecycle & Hydration](Lifecycle-and-Hydration), [Wiring Dynamic Content](Wiring-Dynamic-Content), [Custom Elements](Custom-Elements).

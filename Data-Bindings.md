@@ -4,7 +4,7 @@ Data bindings connect a piece of a model's state to an element in the DOM, so th
 
 Sprincul reads bindings from attributes shaped like `data-bind-<prop>="<callback>"`. When `this.state.<prop>` changes, Sprincul calls `callback(element)` so your model can update the bound element directly.
 
-> **Naming:** HTML lowercases attribute names, so `<prop>` follows the same rule as `dataset`: a dash followed by a lowercase letter becomes that letter uppercased. `data-bind-button-text` binds `this.state.buttonText`, and `data-bind-buttontext` binds `this.state.buttontext`.
+> **Naming:** `<prop>` follows the same rule as `dataset`, so `data-bind-button-text` binds `this.state.buttonText`. Names match state keys in any case, so `data-bind-buttonText` binds it too.
 
 ```html
 <section data-model="Profile">

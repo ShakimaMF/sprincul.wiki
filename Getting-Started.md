@@ -110,8 +110,6 @@ Sprincul.init();
 
 Each key is the name used in `data-model`. Values that aren't model classes are skipped with a warning.
 
-> **New projects:** Binding native `on*` attributes such as `onclick` is deprecated in favor of `data-on-*` (see [Events](Events#native-on-attributes)). If you only use `data-on-*`, opt in to the future behavior before registering: `Sprincul.setOption("processNativeEvents", false)`.
-
 ### Registering from an index file
 
 `registerAll` also takes a module namespace, so an app can keep its models in one folder, export them all from an index, and register them in one line:
