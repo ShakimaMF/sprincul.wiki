@@ -1,6 +1,10 @@
 # Wiring new content into a live model
 
-`wire()` is a method on a live model that binds newly added HTML using that model's own callbacks, the same way its initial markup was bound. This is useful when you add plain content inside a model that's already running, such as new list items, cards, or rows, and want its `data-bind-*`/`data-on-*` attributes picked up without mounting a whole new model. Call `this.wire(element)` from within the model itself; it's not to be confused with `mount()`, which is for wiring up a new `[data-model]` root.
+`wire()` is a method on a live model that binds the `data-bind-*` attributes in newly added HTML using that model's own callbacks, the same way its initial markup was bound. This is useful when you add content with its own bindings inside a model that's already running, such as rows that each show a quantity, without mounting a whole new model. Call `this.wire(element)` from within the model itself. When you later rebuild that content, [`rewire()`](#rebuilding-content-with-rewire) keeps its bindings in step, and [`unwire()`](#releasing-content-with-unwire) releases them once you're done with it.
+
+## Wiring bound content
+
+When new content has its own `data-bind-*` attributes, add it to the page and then wire it. Wiring the container that holds the new items binds all of them in one call, which is simpler and faster than wiring each item:
 
 ```html
 <div data-model="Cart">
@@ -16,33 +20,27 @@ class Cart extends SprinculModel {
 		items.forEach((item) => {
 			const li = document.createElement("li");
 			li.setAttribute("data-bind-qty", "showQty");
-			li.setAttribute("data-on-click", "removeItem");
 			list.appendChild(li);
 		});
 
-		// One call wires every new <li> at once.
 		this.wire(list);
 	}
 
 	showQty(el) {
 		/* ... */
 	}
-
-	removeItem(e) {
-		/* ... */
-	}
 }
 ```
 
-- `wire()` walks the entire element (and its descendants) you pass it, so wiring a shared container after adding several items at once is both correct and more efficient than calling it per item.
-- `wire()` is **bind-only**: it skips nested `[data-model]` roots (and anything inside them) in the content you pass it. If the new fragment contains its own model root, `mount()` that separately.
-- Call it from `beforeInit()` or later, not from the constructor: the model's core isn't available yet during construction. See [Core availability](Lifecycle-and-Hydration#core-availability). In practice you'll typically call `wire()` from a method the model calls itself, right after adding the new content.
-- Calling `wire()` again on an element that's already bound is a no-op for that element: its `data-bind-*`/`data-on-*` attributes are left as-is rather than re-bound.
-- Content on the page outside this model is left alone, since it belongs to whichever model contains it. Dev mode warns when that happens.
+You'll typically call `wire()` from a method on the model, right after adding the content. It works from `beforeInit()` onward, since the model's core isn't available yet in the constructor (see [Core availability](Lifecycle-and-Hydration#core-availability)).
+
+`wire()` binds the content that belongs to this model. A nested `[data-model]` root in the new content belongs to its own model, along with everything inside it, and you mount it separately with `mount()`. Content elsewhere on the page belongs to whichever model contains it.
+
+Wiring also registers any event in the new content that wasn't present when the model was initialized (see [Adding content later](Events#adding-content-later)).
 
 ## Wiring before appending
 
-`wire()` also takes content that isn't on the page yet: a `DocumentFragment` or a detached element. Build it, wire it, and append it in one go:
+`wire()` also takes content that isn't on the page yet, such as a `DocumentFragment` or a detached element. You can build it, wire it, and append it in one go:
 
 ```js
 class Cart extends SprinculModel {
@@ -52,7 +50,6 @@ class Cart extends SprinculModel {
 		items.forEach((item) => {
 			const li = document.createElement("li");
 			li.setAttribute("data-bind-qty", "showQty");
-			li.setAttribute("data-on-click", "removeItem");
 			rows.append(li);
 		});
 
@@ -62,66 +59,63 @@ class Cart extends SprinculModel {
 }
 ```
 
-- Its `data-on-*` listeners attach right away, and its binding callbacks run in the next frame, so append it before then, and they'll render on the page.
-- It's bound to the model that wired it, wherever you append it, so wire it with the model you're adding it to.
+The content's binding callbacks run on the next frame, once you've appended it.
 
-## Releasing content with `unwire()`
+## Rebuilding content with `rewire()`
 
-If a model rebuilds part of its own DOM on every render (replacing a row, a card, or any wired subtree rather than mutating it in place), call `this.unwire(element)` on the old content before discarding it, to release the bindings and listeners `wire()` registered for it.
+When a model rebuilds content it wired, such as a list it renders again whenever its items change, call `this.rewire(element)` on the same element you passed to `wire()`. It releases the bindings for the rows that are gone and wires the rows that are there now. Call it once the new content is in place:
 
 ```js
 class Cart extends SprinculModel {
 	renderItems(items) {
 		const list = this.$el.querySelector("ul");
 
-		// Release the old rows before replacing them
-		this.unwire(list);
-		list.innerHTML = "";
-
-		items.forEach((item) => {
+		const rows = items.map((item) => {
 			const li = document.createElement("li");
 			li.setAttribute("data-bind-qty", "showQty");
-			li.setAttribute("data-on-click", "removeItem");
-			list.appendChild(li);
+			return li;
 		});
 
-		this.wire(list);
+		list.replaceChildren(...rows);
+		this.rewire(list);
 	}
 
 	showQty(el) {
 		/* ... */
 	}
-
-	removeItem(e) {
-		/* ... */
-	}
 }
 ```
 
-- `unwire()` releases what `wire()` registered within `element` and its descendants. Bindings from the model's own server-rendered markup are left alone, so a callback can safely unwire the container it was handed.
-- Like `wire()`, it's scoped to this model: content belonging to a nested `[data-model]` root is left untouched.
-- `beforeDestroy()` still covers cleanup for the whole model instance; `unwire()` is for releasing a subtree without destroying the model itself.
-- Unwire before detaching: a node removed from the DOM first is no longer part of the subtree, so it keeps its binding.
-
-A container that carries its own `data-bind-*` can rebuild itself this way, passing the element its callback was handed to both calls:
+A binding callback can rebuild the container it was handed and rewire it the same way. The container keeps its own binding, and its callback runs again on the next change to its state:
 
 ```js
 class Cart extends SprinculModel {
 	// <ul data-bind-items="renderItems"></ul>
 	renderItems(list) {
-		this.unwire(list);
-		list.innerHTML = "";
-
-		this.state.items.forEach((item) => {
-			const li = document.createElement("li");
-			li.setAttribute("data-on-click", "removeItem");
-			li.textContent = item.label;
-			list.appendChild(li);
-		});
-
-		this.wire(list);
+		list.replaceChildren(...this.state.items.map((item) => this.#row(item)));
+		this.rewire(list);
 	}
 }
 ```
+
+## Releasing content with `unwire()`
+
+When you're done with wired content, such as a panel you're removing for good, call `this.unwire(element)` to release the bindings `wire()` registered for it. You can call it before or after removing the content:
+
+```js
+class Dashboard extends SprinculModel {
+	closePanel() {
+		const panel = this.$ref("panel");
+		panel.remove();
+		this.unwire(panel);
+	}
+}
+```
+
+`unwire()` releases what wiring added. Bindings from the model's own server-rendered markup stay in place, and so does anything belonging to a nested `[data-model]` root. It's for letting go of part of a model while the model keeps running. Cleanup for the whole model belongs in `beforeDestroy()`.
+
+## `wire()` or `mount()`?
+
+Use `wire()` when the new content is part of a model that's already running, such as rows, cards, or fields that use that model's state and callbacks. Use [`mount()`](Mounting-and-Unmounting) when the new content is a model of its own, with its own `data-model` root and its own state. A [custom element](Custom-Elements) mounts its model as soon as it's added to the page, which means content built from custom elements needs neither call.
 
 See also: [Mounting & Unmounting](Mounting-and-Unmounting).
