@@ -13,18 +13,18 @@ bun run bench --cpu 4         # slow the CPU 4x, roughly a mid-range phone
 bun run bench --json out.json # also save the results
 ```
 
-Some results for 0.5.0 on an Apple M1 Max. The benchmark binds events with `data-on-*`. Both columns start from markup already on the page: [custom elements](Custom-Elements) mount when their model is registered. Removal takes the models off the page, which for `data-model` means `unmount()` and then removing them:
+Some results for 0.6.0 on an Apple M1 Max. The benchmark binds events with `data-on-*`. Both columns start from markup already on the page: [custom elements](Custom-Elements) mount when their model is registered. Removal takes the models off the page, which for `data-model` means `unmount()` and then removing them:
 
 | Scenario                    | `data-model` (`init()`) | Custom elements (self `mount()`) |
 | --------------------------- | ----------------------- | -------------------------------- |
-| Mount 100 models            | 1.4 ms                  | 1.4 ms                           |
-| Mount 1,000 models          | 9.1 ms                  | 9.9 ms                           |
-| Mount 10 × 100 nested       | 7.6 ms                  | 9.2 ms                           |
-| Update 1 model of 1,000     | 70 µs                   | same                             |
-| Click to render, 1 of 1,000 | 95 µs                   | same                             |
-| Remove 1,000 models         | 2.3 ms                  | 2.7 ms                           |
+| Mount 100 models            | 1.3 ms                  | 1.4 ms                           |
+| Mount 1,000 models          | 8.5 ms                  | 9.8 ms                           |
+| Mount 10 × 100 nested       | 7.3 ms                  | 8.9 ms                           |
+| Update 1 model of 1,000     | 75 µs                   | same                             |
+| Click to render, 1 of 1,000 | 130 µs                  | same                             |
+| Remove 1,000 models         | 2.3 ms                  | 2.9 ms                           |
 
-Once mounted, a model works the same either way. At 1,000 models, custom elements take about 10 to 20% longer to mount and remove, still well under a frame. Each mounted model takes about 2 KB of memory, and unmounting releases it.
+Once mounted, a model works the same either way. At 1,000 models, custom elements take about 15 to 25% longer to mount and remove, still well under a frame. Each mounted model takes about 2 KB of memory, and unmounting releases it.
 
 ## Keep in mind
 

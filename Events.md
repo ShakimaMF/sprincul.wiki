@@ -65,31 +65,45 @@ class Search extends SprinculModel {
 
 ## When more than one handler matches
 
-Most events bubble, which means that after an event happens on an element, it travels up through that element's parents. If more than one of those elements has a `data-on-*` attribute for the event, each of their handlers runs, starting with the innermost one. Here, clicking a row selects it, and the row also has a Remove button:
+Within a model, the element nearest to where the event happened that has a `data-on-*` attribute for that event is the one that handles it. Put a handler on an element when you want something to happen when that element specifically is clicked. Here, clicking a row selects it, and the row also has a Remove button:
 
 ```html
 <li data-on-click="select">
+	<span>Milk</span>
 	<button data-on-click="remove">Remove</button>
 </li>
 ```
 
-Clicking **Remove** calls `remove()` first and then `select()`. If removing a row shouldn't also select it, call `e.stopPropagation()` in `remove()`.
+Clicking **Remove** calls `remove()`, and clicking anywhere else in the row calls `select()`. Each event type is handled on its own, which means a `data-on-dblclick` on the row still runs when you double-click the button.
+
+Some handlers belong on a container that should see every event of a type inside it, such as a dialog that closes when Escape is pressed anywhere in it, including in a search box with its own `data-on-keydown`. For those, use [`$listen`](Model-Events) in `afterInit()`. It adds a real listener to the model's root, which receives every event that bubbles up to it:
+
+```js
+class SearchDialog extends SprinculModel {
+	afterInit() {
+		this.$listen("keydown", (e) => {
+			if (e.key === "Escape") this.close();
+		});
+	}
+}
+```
 
 ### Nested models
 
-When one model is nested inside another, each handles the `data-on-*` attributes inside its own element. Because the event keeps bubbling from one to the other, the nested model's handlers run first:
+When one model is nested inside another, each handles the `data-on-*` attributes inside its own element, and the event keeps bubbling from one model to the next. The nested model's handler runs first:
 
 ```html
 <div data-model="Page">
 	<section data-on-click="track">
 		<div data-model="Cart">
+			<p>Your items</p>
 			<button data-on-click="checkout">Checkout</button>
 		</div>
 	</section>
 </div>
 ```
 
-Clicking **Checkout** calls `checkout()` on `Cart`, and then `track()` on `Page`. If the click shouldn't reach `track()`, call `e.stopPropagation()` in `checkout()`.
+Clicking **Checkout** calls `checkout()` on `Cart`, and then `track()` on `Page`. Clicking anywhere else inside `Cart` calls `track()` on its own. If the click shouldn't reach `track()`, call `e.stopPropagation()` in `checkout()`.
 
 ### Events that don't bubble
 
