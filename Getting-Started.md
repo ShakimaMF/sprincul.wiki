@@ -15,7 +15,7 @@ Sprincul reads this markup once, connects it to your class, wiring up data bindi
 
 <img alt="Sprincul reactive loop diagram" src="https://github.com/user-attachments/assets/12a21db9-8070-47b7-afea-4722454bb1b7" />
 
-Sprincul assumes the surrounding HTML is relatively stable once it has been read and leaves it to you to say when new content should be wired up or torn down. It deliberately **does not watch the DOM for mutations or automatically initialize content added later**. Automatic scanning on every change would hide work behind the scenes and make it harder to predict when things initialize or run, especially in apps that already manage the DOM themselves. Keeping it explicit keeps the framework's behavior transparent, without hidden magic.
+Sprincul assumes the surrounding HTML is relatively stable once it has been read and leaves it to you to say when new content should be wired up or torn down. It deliberately **does not watch the DOM for mutations or automatically initialize content added later**. Automatic scanning on every change would hide work behind the scenes and make it harder to predict when things initialize or run, especially in apps that already manage the DOM themselves. Keeping it explicit keeps the framework's behavior transparent, without hidden magic. When one element's contents change often, such as a list, you can opt that element in with [`data-watch`](Wiring-Dynamic-Content#watching-an-element), and Sprincul wires what's added to it.
 
 ## Installation
 
